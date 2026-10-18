@@ -75,16 +75,16 @@
 # else:
 #     print("sorry ")    
 
-password_vault={
-    "Instagram" : "Insta@123",
-    "Netflix":"Net@123",
-    "Gmail":"G@123"
-
-}
-
-
-print("original password  :  " , password_vault )
-password_vault["Instagram"] =  "kuchbhi"
-print(password_vault["Instagram"])
-password_vault.pop("Netflix")
-print(password_vault)
+# password_vault={
+#     "Instagram" : "Insta@123",
+#     "Netflix":"Net@123",
+#     "Gmail":"G@123"
+# 
+# }
+# 
+# 
+# print("original password  :  " , password_vault )
+# password_vault["Instagram"] =  "kuchbhi"
+# print(password_vault["Instagram"])
+# password_vault.pop("Netflix")
+# print(password_vault)

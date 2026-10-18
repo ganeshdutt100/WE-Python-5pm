@@ -131,3 +131,58 @@ Task: Print the multiplication table for the number 3 using a loop.
 
 Question4 The Piggy Bank (Basic Summation)
 Task: Add up all the numbers from 1 to 5 and print the final total.
+
+
+
+Question-1 The Delivery App (Callback with Return)
+Task: Create a restaurant function that prepares food and then uses a delivery_boy callback to deliver it and return a final status.
+
+ -------------------function-------------------------------------------------
+
+The Secret Password (If-Else + Return)
+Task: Ek function check_password(word) banayein. Agar password ki lambaai (length) 8 characters se kam hai, toh False return kare, warna True return kare.
+
+The Smart Multiplier (Default Parameter)
+Task: Ek function multiply(a, b) banayein. Agar user doosra number b dena bhool jaye, toh function apne aap usko 10 maan le aur multiply karke answer print kare.
+
+The Average Scorer (List + Loop + Return)
+Task: Ek function get_average(marks) banayein jisme marks ki ek List pass ki jaye. Function sabhi marks ko jode, unka average nikale, aur answer return kare.
+
+The RTO Officer (Multiple Parameters)
+Task: Ek function check_driving(age, has_license) banayein. Agar age 18 ya usse zyada hai AUR has_license True hai, tabhi "Can Drive" print kare. Kisi bhi ek cheez ke kam hone par "Cannot Drive" print kare.
+
+The Dictionary Detective (Dict + If-Else)
+Task: Ek function banayein jisme city_temp naam ki dictionary (jaise {"Delhi": 40, "Mumbai": 35}) aur ek shahar ka naam pass kiya jaye. Agar shahar dictionary mein hai toh uska temperature bataye, nahi toh "City not found" bole.
+
+The Text Decoder (String + Loop)
+Task: Ek function remove_vowels(word) banayein. Yeh word ko check kare aur saare vowels (a, e, i, o, u) ko hatakar (ya '*' lagakar) naya word return kare.
+
+The Emoji Adder (List Updating)
+Task: Ek function jisme ek list of messages pass karein. Function For Loop lagakar har message ke end mein "😊" add kare aur nayi list wapas bheje.
+
+The VIP Discount (Return vs Print)
+Task: Ek function calculate_discount(bill) banayein. Agar bill 1000 rupaye se zyada hai, toh 10% discount kaat kar final amount return kare. Agar kam hai, toh poora amount return kare.
+
+Find the Topper (Dict + Loop)
+Task: Ek function find_topper(students) banayein jisme bacchon ke naam aur marks ki Dictionary di jaye. Function loop chala kar check kare ki sabse zyada marks kiske hain aur uska naam print kare.
+
+The Even Number Collector (List Filter)
+Task: Ek function banayein jisme ek numbers ki List daali jaye. Function ek nayi khali list banaye, usme se sirf Even (Sam) numbers nikal kar dale, aur us nayi list ko return kare.
+
+Hard Level: The Boss Stage (5 Questions)
+Yeh questions thode tricky hain jisme Callbacks, Nested logic, aur multi-step problem solving ki zaroorat padegi.
+
+The ATM System (Callback Functions)
+Task: Teen functions banayein: deposit(amount), withdraw(amount), aur ek main function atm(action_func, amount). User apni marzi se deposit ya withdraw function ko as a callback atm() ke andar bheje aur naya balance dekhe.
+
+The Word Counter (List to Dictionary)
+Task: Ek function count_words(word_list) banayein jisme ek list ho (jaise ["apple", "banana", "apple"]). Function loop ka use karke ek Dictionary return kare jisme word aur uski ginti ho (Output: {"apple": 2, "banana": 1}).
+
+The Shopping Cart Updater (List + Dict Logic)
+Task: Ek function checkout(menu, order) banayein. menu ek Dictionary hai (item: price) aur order ek List hai jo customer ne mangi hai. Function check kare ki kaun se order items menu mein available hain, unka price add kare, aur Total Bill return kare.
+
+The Magic Countdown (Recursive Function)
+Task: Ek function countdown(n) banayein jo bina for ya while loop use kiye, apne aap ko dobara call karke (Recursion) numbers ko 5 se 1 tak print kare aur end mein "Blastoff!" bole.
+
+The Secret Agent Filter (Callback in Loop)
+Task: Ek main function filter_data(data_list, rule_func) banayein. Ek doosra function is_secret(word) banayein jo check kare ki word "007" se shuru hota hai ya nahi. filter_data ke andar loop chalayein aur rule_func callback ka use karke sirf secret words ki nayi list return karein.  
