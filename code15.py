@@ -88,4 +88,43 @@
 # print(f"{a} {b}")
 # name  =  "Ganesh Dutt"
 # role =  "Full Stack Developer"
+
 # print(f"Hello, my name is {name} and I am a {role}.")
+
+# a  =  "Hello\tWorld!"
+# print(a)  # Output: World
+# value  =  "C:\\Users\\ganes\\OneDrive\\Desktop\\Classes\\WE_Python_5pm"
+# print(value)
+
+
+
+
+# def fun(email):
+    # clean_data  = email.strip().lower()  # Remove leading and trailing whitespace and convert to lowercase
+    # return f"Email: {clean_data}!"
+
+# print(fun("  P@example.com  "))  # Output: Email: p@example.com
+
+
+# "GaneshDutt"
+
+# def password(passValue):
+#     length   =  len(passValue)
+#     output  = "*"*length
+#     return output
+# 
+# 
+# print(password("GaneshDutt"))  # Output: GaneshDutt
+
+def find_largest_word(sentence):
+    words  = sentence.split()
+    largest = words[0]
+    for word  in words:
+        if len(word) > len(largest):
+            largest = word
+
+    return largest        
+    # return(largest)
+print(find_largest_word("Ganesh Dutt is a Full Stack Developer"))  
+
+ password  = "Ganesh@123456"
