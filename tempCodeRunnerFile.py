@@ -1,1 +1,2 @@
-ull Stack Developer"
+int("Name:", self.name)
+        print("Age:", self.age)
