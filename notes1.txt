@@ -1,0 +1,661 @@
+# PYTHON INHERITANCE – COMPLETE NOTES
+
+OOP | Basic to Advanced | Theory, Syntax, Examples & Practical Applications
+
+ 1. Introduction to Inheritance
+
+Definition:
+
+Inheritance is an Object-Oriented Programming (OOP) concept in which one class (Child Class) acquires the properties (variables) and methods (functions) of another class (Parent Class).
+
+In simple words, inheritance allows us to reuse the code of an existing class without writing the same code again.
+
+Real-Life Example:
+
+Consider an institute where:
+
+- Employee is the Parent Class.
+- Trainer is a Child Class.
+- Manager is a Child Class.
+
+Both Trainer and Manager can use common employee details such as name, salary and attendance.
+
+# Important Terminology
+
+| Term          | Description                                         |
+| ------------- | --------------------------------------------------- |
+| Parent Class  | The class whose properties are inherited            |
+| Child Class   | The class that inherits another class               |
+| Base Class    | Another name for Parent Class                       |
+| Derived Class | Another name for Child Class                        |
+| Inheritance   | Acquiring properties and methods from another class |
+
+ 2. Advantages of Inheritance
+
+1. Code Reusability: Reuse existing code without writing it again.
+2. Less Code: Reduces duplicate code.
+3. Easy Maintenance: Common functionality can be maintained in one place.
+4. Extensibility: Add new features to existing classes.
+5. Better Organization: Organize related classes logically.
+
+ 3. Basic Inheritance
+
+Definition: When one Child Class inherits from one Parent Class, it is called Single Inheritance.
+
+Syntax:
+
+
+class Parent:
+    # Parent class properties and methods
+    pass
+
+class Child(Parent):
+    # Child class properties and methods
+    pass
+
+
+Example:
+
+
+class Father:
+
+    def house(self):
+        print("Father has a house")
+
+
+class Son(Father):
+
+    def car(self):
+        print("Son has a car")
+
+
+obj = Son()
+
+obj.house()
+obj.car()
+
+
+Output:
+
+
+Father has a house
+Son has a car
+
+
+Explanation:
+
+- `Father` is the Parent Class.
+- `Son` is the Child Class.
+- `Son(Father)` means Son inherits Father.
+- The Child object can access both Parent and Child methods.
+
+Important: A Parent class object cannot automatically access the methods of its Child class.
+
+ 4. Constructor in Inheritance (`__init__()`)
+
+A constructor is a special method that is automatically executed when an object is created.
+
+In Python, `__init__()` is used as a constructor.
+
+Example:
+
+
+class Animal:
+
+    def __init__(self, name):
+        self.name = name
+
+    def eat(self):
+        print(self.name, "is eating")
+
+
+class Dog(Animal):
+
+    def bark(self):
+        print(self.name, "is barking")
+
+
+dog1 = Dog("Tommy")
+
+dog1.eat()
+dog1.bark()
+
+
+Output:
+
+
+Tommy is eating
+Tommy is barking
+
+
+Explanation:
+
+1. Animal is the Parent Class.
+2. Animal has a constructor that accepts `name`.
+3. Dog inherits Animal.
+4. Dog does not have its own constructor.
+5. Therefore, the Parent constructor is used when creating the Dog object.
+6. The `name` variable can be accessed inside the Child class.
+
+# What Happens When the Child Class Has Its Own Constructor?
+
+
+class Animal:
+
+    def __init__(self, name):
+        self.name = name
+
+
+class Dog(Animal):
+
+    def __init__(self, name, breed):
+        self.name = name
+        self.breed = breed
+
+
+dog1 = Dog("Tommy", "German Shepherd")
+
+print(dog1.name)
+print(dog1.breed)
+
+
+Output:
+
+
+Tommy
+German Shepherd
+
+
+When the Child class defines its own constructor, the Parent constructor is not automatically called.
+
+ 5.&#x20;`super()`&#x20;Keyword
+
+Definition:
+
+The `super()` function is used to access methods and constructors of the Parent class from the Child class.
+
+It helps reuse Parent class functionality without repeating code.
+
+Example:
+
+
+class Animal:
+
+    def __init__(self, name):
+        self.name = name
+
+    def eat(self):
+        print(self.name, "is eating")
+
+
+class Dog(Animal):
+
+    def __init__(self, name, breed):
+
+        super().__init__(name)
+
+        self.breed = breed
+
+    def bark(self):
+        print(self.name, "is barking")
+
+
+dog1 = Dog("Tommy", "German Shepherd")
+
+dog1.eat()
+dog1.bark()
+
+print(dog1.breed)
+
+
+Output:
+
+
+Tommy is eating
+Tommy is barking
+German Shepherd
+
+
+Important Line:
+
+
+super().__init__(name)
+
+
+This calls the Parent class constructor.
+
+Advantages of&#x20;`super()`:
+
+- Reuses the Parent constructor.
+- Avoids duplicate code.
+- Helps access Parent class methods.
+- Makes inheritance easier to maintain.
+
+ 6. Types of Inheritance in Python
+
+Python supports five commonly taught types of inheritance.
+
+# 6.1 Single Inheritance
+
+When one Child Class inherits from one Parent Class, it is called Single Inheritance.
+
+
+class Parent:
+
+    def show(self):
+        print("This is Parent Class")
+
+
+class Child(Parent):
+
+    def display(self):
+        print("This is Child Class")
+
+
+obj = Child()
+
+obj.show()
+obj.display()
+
+
+Output:
+
+
+This is Parent Class
+This is Child Class
+
+
+# 6.2 Multilevel Inheritance
+
+When a class inherits another class, and a third class inherits the second class, it is called Multilevel Inheritance.
+
+
+class Grandfather:
+
+    def house(self):
+        print("Grandfather has a house")
+
+
+class Father(Grandfather):
+
+    def car(self):
+        print("Father has a car")
+
+
+class Son(Father):
+
+    def bike(self):
+        print("Son has a bike")
+
+
+obj = Son()
+
+obj.house()
+obj.car()
+obj.bike()
+
+
+Output:
+
+
+Grandfather has a house
+Father has a car
+Son has a bike
+
+
+Inheritance Structure:
+
+
+Grandfather
+     |
+   Father
+     |
+    Son
+
+
+The Son class can access methods from both Father and Grandfather.
+
+# 6.3 Multiple Inheritance
+
+When one Child Class inherits from two or more Parent Classes, it is called Multiple Inheritance.
+
+
+class Father:
+
+    def skills(self):
+        print("Father knows Driving")
+
+
+class Mother:
+
+    def talent(self):
+        print("Mother knows Cooking")
+
+
+class Child(Father, Mother):
+
+    def hobby(self):
+        print("Child likes Coding")
+
+
+obj = Child()
+
+obj.skills()
+obj.talent()
+obj.hobby()
+
+
+Output:
+
+
+Father knows Driving
+Mother knows Cooking
+Child likes Coding
+
+
+Important Syntax:
+
+
+class Child(Father, Mother):
+
+
+A Child class can access methods from both Parent classes.
+
+# 6.4 Hierarchical Inheritance
+
+When multiple Child Classes inherit from one Parent Class, it is called Hierarchical Inheritance.
+
+
+class Employee:
+
+    def company(self):
+        print("Working in ABC Company")
+
+
+class Developer(Employee):
+
+    def coding(self):
+        print("Developer writes code")
+
+
+class Trainer(Employee):
+
+    def teaching(self):
+        print("Trainer teaches students")
+
+
+class Manager(Employee):
+
+    def management(self):
+        print("Manager manages team")
+
+
+dev = Developer()
+trainer = Trainer()
+manager = Manager()
+
+dev.company()
+dev.coding()
+
+trainer.company()
+trainer.teaching()
+
+manager.company()
+manager.management()
+
+
+Structure:
+
+
+          Employee
+         /    |    \
+        /     |     \
+ Developer  Trainer  Manager
+
+
+All three Child classes can access the common Employee methods.
+
+# 6.5 Hybrid Inheritance
+
+When two or more types of inheritance are combined in one program, it is called Hybrid Inheritance.
+
+
+class Person:
+
+    def info(self):
+        print("Person Information")
+
+
+class Student(Person):
+
+    def study(self):
+        print("Student is studying")
+
+
+class Employee(Person):
+
+    def work(self):
+        print("Employee is working")
+
+
+class Intern(Student, Employee):
+
+    def training(self):
+        print("Intern is learning")
+
+
+obj = Intern()
+
+obj.info()
+obj.study()
+obj.work()
+obj.training()
+
+
+Output:
+
+
+Person Information
+Student is studying
+Employee is working
+Intern is learning
+
+
+Here:
+
+- Person to Student and Employee: Hierarchical Inheritance.
+- Intern inherits Student and Employee: Multiple Inheritance.
+
+Therefore, this is Hybrid Inheritance.
+
+ 7. Method Overriding
+
+Definition:
+
+When a Child Class provides its own implementation of a method that is already defined in the Parent Class, it is called Method Overriding.
+
+In simple words, if both Parent and Child classes have a method with the same name, the Child class method gets executed when called through the Child object.
+
+Example:
+
+
+class Animal:
+
+    def sound(self):
+        print("Animal makes a sound")
+
+
+class Dog(Animal):
+
+    def sound(self):
+        print("Dog barks")
+
+
+class Cat(Animal):
+
+    def sound(self):
+        print("Cat meows")
+
+
+dog = Dog()
+cat = Cat()
+
+dog.sound()
+cat.sound()
+
+
+Output:
+
+
+Dog barks
+Cat meows
+
+
+Real-Life Example: Payment System
+
+
+class Payment:
+
+    def pay(self):
+        print("Processing Payment")
+
+
+class UPI(Payment):
+
+    def pay(self):
+        print("Payment through UPI")
+
+
+class Card(Payment):
+
+    def pay(self):
+        print("Payment through Credit Card")
+
+
+class Cash(Payment):
+
+    def pay(self):
+        print("Payment through Cash")
+
+
+p1 = UPI()
+p2 = Card()
+p3 = Cash()
+
+p1.pay()
+p2.pay()
+p3.pay()
+
+
+Output:
+
+
+Payment through UPI
+Payment through Credit Card
+Payment through Cash
+
+
+ 8. Calling Parent Methods Using&#x20;`super()`
+
+Sometimes, we need to execute the Parent class method along with the Child class method.
+
+We can use `super()` for this purpose.
+
+Example:
+
+
+class Employee:
+
+    def details(self):
+        print("Employee works in company")
+
+
+class Developer(Employee):
+
+    def details(self):
+
+        super().details()
+
+        print("Developer writes code")
+
+
+obj = Developer()
+
+obj.details()
+
+
+Output:
+
+
+Employee works in company
+Developer writes code
+
+
+Explanation:
+
+- `super().details()` calls the Parent class method.
+- The second print statement executes the Child class functionality.
+- Both methods execute when `obj.details()` is called.
+
+Note: In Method Overriding, the Parent method does not automatically execute. We explicitly call it using `super()` when required.
+
+ 9. Method Resolution Order (MRO)
+
+Definition:
+
+Method Resolution Order (MRO) defines the order in which Python searches for a method or attribute in an inheritance hierarchy.
+
+MRO is especially important in Multiple Inheritance.
+
+Example:
+
+
+class Father:
+
+    def show(self):
+        print("Father Method")
+
+
+class Mother:
+
+    def show(self):
+        print("Mother Method")
+
+
+class Child(Father, Mother):
+    pass
+
+
+obj = Child()
+
+obj.show()
+
+
+Output:
+
+
+Father Method
+
+
+Why?
+
+Because the inheritance order is:
+
+
+class Child(Father, Mother):
+
+
+Python searches the Child class first, then Father, and then Mother.
+
+Since `show()` is available in Father, Python executes the Father method.
+
+# How to Check MRO?
+
+Python provides two ways to check MRO.
+
+Method 1:
+
+
+print(Child.mro())
+
+
