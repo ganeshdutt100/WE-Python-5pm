@@ -235,6 +235,8 @@ Advantages of&#x20;`super()`:
 
 Python supports five commonly taught types of inheritance.
 
+Single , Multilevel , Multiple , Hierarchical , Hybrid
+
 # 6.1 Single Inheritance
 
 When one Child Class inherits from one Parent Class, it is called Single Inheritance.

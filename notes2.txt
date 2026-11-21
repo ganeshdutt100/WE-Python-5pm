@@ -1,0 +1,348 @@
+Python Polymorphism: Complete Notes
+
+1. What is Polymorphism?
+Polymorphism comes from two Greek words: poly (many) and morph (forms). It means one name or interface, many behaviors.
+The same function, method, or operator can behave differently depending on the object or data type it is used with.
+Real-life example: A person can be a student, a son, and a friend at the same time. The person is the same, but the role changes with the situation.
+
+2. Types of Polymorphism in Python
+
+1.  Built-in polymorphism (functions and operators)
+2.  Method overriding (with inheritance)
+3.  Duck typing
+4.  Operator overloading
+5.  Method overloading (not directly supported)
+6.  Polymorphism with abstract classes
+
+3. Built-in Polymorphism
+Python's own functions and operators already work on many types.
+# + operator behaves differently
+print(5 + 3)            # 8       (addition)
+print("Hello " + "Hi")  # Hello Hi (concatenation)
+print([1, 2] + [3])     # [1, 2, 3] (merging lists)
+
+# len() works on many types
+print(len("Python"))      # 6
+print(len([1, 2, 3, 4]))  # 4
+print(len({"a": 1}))      # 1
+
+Key point: The operator or function name is the same, but the result depends on the data type.
+
+4. Method Overriding
+When a child class defines a method with the same name as its parent class, the child's version replaces (overrides) the parent's version for child objects.
+class Animal:
+    def sound(self):
+        print("Some sound")
+
+class Dog(Animal):
+    def sound(self):
+        print("Bow Bow")
+
+class Cat(Animal):
+    def sound(self):
+        print("Meow Meow")
+
+animals = [Dog(), Cat(), Animal()]
+
+for a in animals:
+    a.sound()
+Output:
+Bow Bow
+Meow Meow
+Some sound
+Key points:
+• The call a.sound() is the same every time.
+• Python decides at runtime which version to run, based on the object's class.
+• This is also called dynamic dispatch.
+Using super() in overriding
+
+If you want to keep the parent's behavior and also add something new, use super().
+class Vehicle:
+    def info(self):
+        print("This is a vehicle")
+
+class Car(Vehicle):
+    def info(self):
+        super().info()          # call the parent method
+        print("This is a car")
+
+Car().info()
+Output:
+This is a vehicle
+This is a car
+5. Duck Typing
+Python does not check the type of an object. It only checks whether the object has the method or attribute needed.
+"If it walks like a duck and quacks like a duck, then it is a duck."
+class Duck:
+    def speak(self):
+        print("Quack!")
+
+class Robot:
+    def speak(self):
+        print("Beep Boop!")
+
+class Human:
+    def speak(self):
+        print("Hello!")
+
+def make_it_speak(obj):
+    obj.speak()
+
+make_it_speak(Duck())
+make_it_speak(Robot())
+make_it_speak(Human())
+Output:
+Quack!
+Beep Boop!
+Hello!
+
+Key points:
+• The three classes have no common parent.
+• The function works with all of them because each has a speak() method.
+• This is the most "Pythonic" form of polymorphism.
+
+6. Operator Overloading
+Using magic methods (also called dunder methods, because they have double underscores), we can define how operators like +, -, == work on our own objects.
+Python calls these methods automatically. We do not call them ourselves.
+6.1 __str__: controls what print() shows
+Without __str__:
+class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+s = Student("Rahul", 20)
+print(s)
+<__main__.Student object at 0x000001A2B3C4D5E0>
+With __str__:
+class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def __str__(self):
+        return f"Student: {self.name}, Age: {self.age}"
+
+s = Student("Rahul", 20)
+print(s)
+Student: Rahul, Age: 20
+Remember: __str__ must return a string. It should not print.
+6.2 __add__: controls the + operator
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __add__(self, other):
+        return Point(self.x + other.x, self.y + other.y)
+
+    def __str__(self):
+        return f"({self.x}, {self.y})"
+
+p1 = Point(1, 2)
+p2 = Point(3, 4)
+
+p3 = p1 + p2
+print(p3)
+Output:
+(4, 6)
+How it works, step by step:
+1.  Python sees p1 + p2.
+2.  It calls p1.__add__(p2).
+3.  Inside the method, self is p1 and other is p2.
+4.  A new Point(4, 6) is created and returned.
+5.  print(p3) calls __str__, which shows (4, 6).
+So p1 + p2 and p1.__add__(p2) mean exactly the same thing.
+6.3 __sub__ and __eq__
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __sub__(self, other):
+        return Point(self.x - other.x, self.y - other.y)
+
+    def __eq__(self, other):
+        return self.x == other.x and self.y == other.y
+
+    def __str__(self):
+        return f"({self.x}, {self.y})"
+
+p1 = Point(5, 6)
+p2 = Point(2, 3)
+
+print(p1 - p2)            # (3, 3)
+print(p1 == p2)           # False
+print(p1 == Point(5, 6))  # True
+6.4 Common magic methods
+Operator / Function
+Magic method
++
+__add__
+-
+__sub__
+*
+__mul__
+/
+__truediv__
+==
+__eq__
+<
+__lt__
+>
+__gt__
+len()
+__len__
+print() / str()
+__str__
+repr()
+__repr__
+6.5 __str__ vs __repr__
+Method
+Used by
+Purpose
+__str__
+print(obj), str(obj)
+Readable output for users
+__repr__
+repr(obj), debugging, console
+Detailed output for developers
+class Student:
+    def __init__(self, name):
+        self.name = name
+
+    def __str__(self):
+        return f"Student {self.name}"
+
+    def __repr__(self):
+        return f"Student('{self.name}')"
+
+s = Student("Rahul")
+print(s)        # Student Rahul
+print(repr(s))  # Student('Rahul')
+7. Method Overloading
+In languages like Java and C++, you can write many methods with the same name but different parameters. This is not directly supported in Python. If you define the same method name twice, the last one replaces the earlier one.
+class Demo:
+    def show(self, a):
+        print("One argument")
+
+    def show(self, a, b):     # this replaces the first show()
+        print("Two arguments")
+
+d = Demo()
+d.show(1, 2)    # Two arguments
+# d.show(1)     # TypeError
+Workaround 1: Default arguments
+class Calculator:
+    def add(self, a, b=0, c=0):
+        return a + b + c
+
+calc = Calculator()
+print(calc.add(5))          # 5
+print(calc.add(5, 10))      # 15
+print(calc.add(5, 10, 15))  # 30
+Workaround 2: *args
+class Calculator:
+    def add(self, *args):
+        return sum(args)
+
+calc = Calculator()
+print(calc.add(1, 2))           # 3
+print(calc.add(1, 2, 3, 4, 5))  # 15
+8. Polymorphism with Abstract Classes
+An abstract class is a class that cannot be used to create objects directly. It forces every child class to implement certain methods.
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+class Circle(Shape):
+    def __init__(self, r):
+        self.r = r
+
+    def area(self):
+        return 3.14 * self.r ** 2
+
+class Rectangle(Shape):
+    def __init__(self, length, breadth):
+        self.length = length
+        self.breadth = breadth
+
+    def area(self):
+        return self.length * self.breadth
+
+shapes = [Circle(5), Rectangle(4, 6)]
+
+for s in shapes:
+    print(s.area())
+Output:
+78.5
+24
+Key points:
+• Shape() directly would give an error because it is abstract.
+• If a child class does not implement area(), Python will raise an error.
+• Every shape has area(), so we can treat all shapes in the same way.
+9. Polymorphism with Functions
+A single function can work with different object types.
+def add_items(a, b):
+    return a + b
+
+print(add_items(2, 3))          # 5
+print(add_items("Hi ", "Bye"))  # Hi Bye
+print(add_items([1], [2]))      # [1, 2]
+10. How Does Polymorphism Work Internally?
+Python is dynamically typed. When you write obj.method():
+1.  Python checks which class obj belongs to.
+2.  It looks for method in that class.
+3.  If not found, it looks in the parent classes, following the MRO (Method Resolution Order).
+4.  The first match found is executed.
+All of this happens at runtime, so it is called dynamic dispatch or late binding.
+You can see the MRO of a class like this:
+print(Dog.__mro__)
+11. Advantages of Polymorphism
+• Code reusability: one function works with many types.
+• Flexibility: new classes can be added without changing existing code.
+• Readability: same method name for similar actions makes code easy to understand.
+• Easy maintenance: changes are needed in fewer places.
+• Extensibility: programs can grow easily.
+12. Quick Summary Table
+Type
+Meaning
+Example
+Built-in
+Same operator/function, different types
++, len()
+Method overriding
+Child redefines parent's method
+Dog.sound()
+Duck typing
+Only the method matters, not the class
+speak()
+Operator overloading
+Define operators for your own class
+__add__, __str__
+Method overloading
+Not direct in Python; use default args or *args
+add(a, b=0)
+Abstract classes
+Force children to implement methods
+Shape.area()
+13. Important Points to Remember (Exam Tips)
+1.  Polymorphism means one interface, many forms.
+2.  Python supports runtime polymorphism (overriding, duck typing) very well.
+3.  Python does not support traditional method overloading.
+4.  Magic methods start and end with double underscores, like __add__.
+5.  __str__ must return a string, not print it.
+6.  super() lets a child class call the parent's method.
+7.  Duck typing does not need inheritance.
+8.  Abstract classes use the abc module with @abstractmethod.
+14. Practice Questions
+1.  What is polymorphism? Explain with an example.
+2.  What is the difference between method overriding and method overloading?
+3.  What is duck typing? Why is it useful in Python?
+4.  What are magic methods? Name any five.
+5.  Write a class Complex that supports addition using __add__.
+6.  What is the difference between __str__ and __repr__?
+7.  Create an abstract class Employee with a method salary() and two child classes that implement it.
