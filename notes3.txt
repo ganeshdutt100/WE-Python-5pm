@@ -1,0 +1,399 @@
+ Abstraction in Python (OOP)
+
+ 1. What is Abstraction?
+
+Abstraction is an important concept of Object-Oriented Programming (OOP).
+
+Abstraction means hiding unnecessary implementation details and showing only the essential features of an object to the user.
+
+In simple English:
+
+> Abstraction means showing what an object does, but hiding how it does it.
+
+ Real-life example: ATM
+
+When you use an ATM, you can:
+
+- Enter your PIN.
+- Check your bank balance.
+- Withdraw money.
+- Deposit money.
+
+But you don't need to know:
+
+- How the ATM connects to the bank server.
+- How the bank verifies your PIN internally.
+- How the ATM communicates with the cash dispenser.
+- How the transaction is processed internally.
+
+You only use the necessary features. The internal working is hidden.
+
+This is abstraction.
+
+[SBI ATM Withdrawal Limit: SBI Slashes ATM Withdrawal Limit To Rs 20,000 For Certain Card Holders](https://images.openai.com/static-rsc-4/wfXXsDC39gw1EVDH2xa1K3wx3Jyn4-KY6AHpDkkNWcmzm5scnvP-n1IAen5kriOarX0_3V9xle-i22V72aB-jxvfUc2O5fFvblICkSxMunY68MwcAaNoyo3oD-FMDMpDo8Z77_pSEPwZRTFtNwBxCrL7rYJj2f7hvMN4ryDcV7g?purpose=inline)
+
+[Как устроен банкомат: что происходит с деньгами и данными внутри аппарата / Хабр](https://images.openai.com/static-rsc-4/mNekYMgFlV3QezBENOb5eNYMjHkDSCR9Nc3-wv1ZNCzQo8JZS5gD_FvtG7wp8RFbi1LPlJ3s6HmhySKK2vjTgpUF8WnDEnV300h7kjz8-IofpIwCQnhf-lweTwgjwi8d9jRlQl70nY_5bd6synYe65InxvFI92HeUwdh-Pw-y5E?purpose=inline)
+
+[ATM Machine Parts Fujitsu F56 dispenser KD03234-C201](https://images.openai.com/static-rsc-4/BktPi86VsAwC0rumfbrfYl56kKnG88yKZZdIJ4rq3Rbv1_MpGzqnY0MF1zdhBaTfVSQWcPGqt43KZ2VfMDLjL2bqKnvO8J37DGr2gTln-SVWkLo7ynaNdE5GPXXJW3hKShrNWw01dpdp29YOCgXrxG4H6yau74ifJIwkGUwI6J8?purpose=inline)
+
+5
+
+ 2. Why do we use Abstraction?
+
+Abstraction helps us to:
+
+1. Hide unnecessary implementation details.
+2. Make code easier to understand.
+3. Reduce complexity.
+4. Improve code maintainability.
+5. Provide a simple interface to the user.
+6. Define a common structure for different classes.
+
+For example, when you call a method like `withdraw()`, you don't need to know all the internal steps required to withdraw money.
+
+ 3. Abstraction in Python
+
+Python supports abstraction using:
+
+- Abstract classes
+- Abstract methods
+- The `abc` module
+
+The `abc` module stands for Abstract Base Classes.
+
+An abstract class is a class that is designed to be inherited by other classes.
+
+It can contain:
+
+- Abstract methods
+- Normal methods
+- Variables
+- Constructors
+
+An abstract method is a method that is declared in a parent class but must be implemented by its child classes.
+
+Let's understand this step by step.
+
+ Step 1: Without abstraction
+
+Suppose we are creating a payment system.
+
+
+class Payment:    def pay(self, amount):        print(f"Payment of {amount} completed")p = Payment()p.pay(500)
+
+
+Output:
+
+
+Payment of 500 completed
+
+
+Here, the `Payment` class can be used directly.
+
+But imagine we want every payment method to implement its own payment logic, such as:
+
+- Credit Card
+- UPI
+- PayPal
+
+We want to ensure that every payment class has a `pay()` method.
+
+This is where abstraction becomes useful.
+
+ 4. Creating an Abstract Class
+
+To create an abstract class in Python, we use the `ABC` class and the `@abstractmethod` decorator.
+
+
+from abc import ABC, abstractmethodclass Payment(ABC):    @abstractmethod    def pay(self, amount):        pass
+
+
+Let's understand each part.
+
+| Code                    | Meaning                         |
+| ----------------------- | ------------------------------- |
+| `from abc import ABC`   | Imports the Abstract Base Class |
+| `@abstractmethod`       | Makes a method abstract         |
+| `class Payment(ABC)`    | Creates an abstract class       |
+| `def pay(self, amount)` | Declares the required method    |
+| `pass`                  | Placeholder for implementation  |
+
+ Important point
+
+An abstract class cannot be instantiated directly if it has an unimplemented abstract method.
+
+
+p = Payment()
+
+
+Output:
+
+
+TypeError
+
+
+Why?
+
+Because `Payment` has an abstract method `pay()`, and the method has not been implemented.
+
+The class is only a blueprint for its child classes.
+
+ 5. Implementing Abstraction using Inheritance
+
+Now let's create different payment classes.
+
+
+from abc import ABC, abstractmethodclass Payment(ABC):    @abstractmethod    def pay(self, amount):        passclass UPI(Payment):    def pay(self, amount):        print(f"Paid Rs. {amount} using UPI")class CreditCard(Payment):    def pay(self, amount):        print(f"Paid Rs. {amount} using Credit Card")class PayPal(Payment):    def pay(self, amount):        print(f"Paid Rs. {amount} using PayPal")upi = UPI()upi.pay(500)card = CreditCard()card.pay(1000)paypal = PayPal()paypal.pay(2000)
+
+
+Output:
+
+
+Paid Rs. 500 using UPI
+Paid Rs. 1000 using Credit Card
+Paid Rs. 2000 using PayPal
+
+
+ How does it work?
+
+Payment (Abstract Class)
+
+Abstract method: pay(amount)
+
+UPI
+
+Implements pay()
+
+CreditCard
+
+Implements pay()
+
+PayPal
+
+Implements pay()
+
+The parent class defines what every payment class must do.
+
+The child classes decide how to perform the payment.
+
+This is abstraction.
+
+ 6. Real-Life Example: Vehicle
+
+Suppose you are creating a vehicle system.
+
+Every vehicle should have a `start()` method, but every vehicle starts differently.
+
+- A car starts using an ignition system.
+- A bike starts using a self-start or kick-start mechanism.
+- An electric vehicle starts using an electric motor.
+
+The user only needs to call `start()`.
+
+
+from abc import ABC, abstractmethodclass Vehicle(ABC):    @abstractmethod    def start(self):        passclass Car(Vehicle):    def start(self):        print("Car starts using an ignition system")class Bike(Vehicle):    def start(self):        print("Bike starts using self-start")class ElectricCar(Vehicle):    def start(self):        print("Electric car starts using an electric motor")car = Car()bike = Bike()electric_car = ElectricCar()car.start()bike.start()electric_car.start()
+
+
+Output:
+
+
+Car starts using an ignition system
+Bike starts using self-start
+Electric car starts using an electric motor
+
+
+Notice that all classes have the same method name, `start()`, but their internal implementations are different.
+
+The user does not need to know the internal working of each vehicle.
+
+ 7. Abstract Class with Normal Methods
+
+An abstract class can contain both abstract and normal methods.
+
+
+from abc import ABC, abstractmethodclass Animal(ABC):    @abstractmethod    def sound(self):        pass    def sleep(self):        print("Animal is sleeping")class Dog(Animal):    def sound(self):        print("Dog barks")dog = Dog()dog.sound()dog.sleep()
+
+
+Output:
+
+
+Dog barks
+Animal is sleeping
+
+
+Here:
+
+- `sound()` is an abstract method. The child class must implement it.
+- `sleep()` is a normal method. The child class can use it directly.
+
+This means abstraction does not require every method to be abstract.
+
+ 8. Abstract Class with Constructor
+
+An abstract class can also have a constructor.
+
+
+from abc import ABC, abstractmethodclass Employee(ABC):    def __init__(self, name):        self.name = name    @abstractmethod    def calculate_salary(self):        passclass Developer(Employee):    def calculate_salary(self):        print(f"{self.name}'s salary is Rs. 50000")class Trainer(Employee):    def calculate_salary(self):        print(f"{self.name}'s salary is Rs. 40000")dev = Developer("Rahul")trainer = Trainer("Amit")dev.calculate_salary()trainer.calculate_salary()
+
+
+Output:
+
+
+Rahul's salary is Rs. 50000
+Amit's salary is Rs. 40000
+
+
+The constructor initializes the common data, while the child classes provide their own salary calculation.
+
+ 9. What happens if a child class does not implement an abstract method?
+
+Consider this example:
+
+
+from abc import ABC, abstractmethodclass Shape(ABC):    @abstractmethod    def area(self):        passclass Rectangle(Shape):    passr = Rectangle()
+
+
+Output:
+
+
+TypeError
+
+
+Why?
+
+Because `Rectangle` has inherited the abstract method `area()`, but it has not implemented it.
+
+To fix this:
+
+
+class Rectangle(Shape):    def area(self):        return 10 * 5r = Rectangle()print(r.area())
+
+
+Output:
+
+
+50
+
+
+Rule: A concrete child class must implement all inherited abstract methods before its objects can be created.
+
+ 10. Abstraction vs Encapsulation
+
+Both concepts hide details, but they have different purposes.
+
+| Abstraction                                 | Encapsulation                                          |
+| ------------------------------------------- | ------------------------------------------------------ |
+| Hides implementation details                | Restricts direct access to internal data               |
+| Focuses on what an object does              | Focuses on how data is protected                       |
+| Achieved using abstract classes and methods | Achieved using classes, methods and access conventions |
+| Example: Payment system                     | Example: Bank account balance                          |
+
+ Simple example
+
+Abstraction:
+
+You call `withdraw()` without knowing how the transaction works internally.
+
+Encapsulation:
+
+The bank account controls how its balance can be accessed or changed.
+
+In Python, encapsulation commonly uses conventions such as `_balance` and name mangling with `__balance`. Python does not enforce strict private access in the same way as some other languages.
+
+ 11. Abstraction vs Inheritance vs Polymorphism
+
+| Concept      | Meaning                                                        |
+| ------------ | -------------------------------------------------------------- |
+| Abstraction  | Hides implementation details and defines essential features    |
+| Inheritance  | Allows a child class to reuse and extend a parent class        |
+| Polymorphism | Allows the same method name or interface to behave differently |
+
+In our payment example:
+
+- `Payment` defines the common interface — abstraction.
+- `UPI` inherits from `Payment` — inheritance.
+- Each payment class implements `pay()` differently — polymorphism.
+
+These concepts often work together in OOP.
+
+ 12. Real-world project example: Employee Management System
+
+Suppose you are creating an employee management system.
+
+Every employee must have a method to calculate salary, but the salary calculation differs for different employees.
+
+
+from abc import ABC, abstractmethodclass Employee(ABC):    def __init__(self, name):        self.name = name    @abstractmethod    def calculate_salary(self):        passclass FullTimeEmployee(Employee):    def calculate_salary(self):        return 50000class PartTimeEmployee(Employee):    def calculate_salary(self):        return 20000employees = [    FullTimeEmployee("Rahul"),    PartTimeEmployee("Amit")]for employee in employees:    print(employee.name, employee.calculate_salary())
+
+
+Output:
+
+
+Rahul 50000
+Amit 20000
+
+
+The system can work with any employee object through the common `calculate_salary()` method.
+
+It does not need to know the internal salary calculation of every employee type.
+
+This makes the code easier to extend. For example, you can add a `ContractEmployee` class without changing the loop.
+
+ 13. Important interview questions
+
+Q1. What is abstraction in Python?
+
+Abstraction is an OOP concept that hides unnecessary implementation details and shows only essential features to the user.
+
+Q2. How do we achieve abstraction in Python?
+
+We can achieve abstraction using abstract classes and abstract methods from the `abc` module.
+
+Q3. What is an abstract class?
+
+An abstract class is a class that defines a common structure for its child classes and cannot be instantiated directly while it has unimplemented abstract methods.
+
+Q4. What is an abstract method?
+
+An abstract method is a method declared in an abstract class that must be implemented by a concrete child class.
+
+Q5. Can an abstract class have a constructor?
+
+Yes. An abstract class can have a constructor, normal methods, variables and abstract methods.
+
+Q6. Can we create an object of an abstract class?
+
+No, not while it contains unimplemented abstract methods.
+
+Q7. What is the difference between an abstract class and a normal class?
+
+A normal class can generally be instantiated directly. An abstract class with unimplemented abstract methods cannot be instantiated directly and requires a concrete implementation.
+
+Q8. What happens if a child class does not implement an abstract method?
+
+The child class also remains abstract in practice, and Python raises a `TypeError` when you try to instantiate it.
+
+ 14. Practice questions
+
+Try these questions yourself:
+
+1. Create an abstract class `Bank` with an abstract method `get_interest_rate()`. Create `SBI` and `HDFC` child classes with different interest rates.
+2. Create an abstract class `Notification` with an abstract method `send()`. Implement it in `EmailNotification` and `SMSNotification`.
+3. Create an abstract class `Shape` with an abstract method `area()`. Implement it in `Circle` and `Rectangle`.
+4. Create an abstract class `Database` with an abstract method `connect()`. Implement it in `MySQL` and `MongoDB`.
+5. Create an abstract class `Course` with an abstract method `get_duration()`. Implement it in `PythonCourse` and `JavaCourse`.
+
+ Final summary
+
+Remember these four points:
+
+- Abstraction means hiding unnecessary implementation details.
+- It shows what an object does, not how it does it.
+- Python provides `ABC` and `@abstractmethod` to implement abstraction.
+- Abstract classes define a common structure, and child classes provide the actual implementation.
+
+One-line interview answer:
+
+"Abstraction is an OOP concept that hides implementation details and exposes only essential features. In Python, we can achieve abstraction using abstract classes and abstract methods from the `abc` module."
+
+I can also create a simple diagram showing how abstraction works in Python.

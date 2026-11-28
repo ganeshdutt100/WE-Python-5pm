@@ -1,0 +1,507 @@
+ Encapsulation in Python (OOP)
+
+ 1. What is Encapsulation?
+
+Encapsulation is an important concept of Object-Oriented Programming (OOP).
+
+Encapsulation means combining data and the methods that operate on that data inside a single class, while controlling how that data is accessed or modified.
+
+In simple English:
+
+> Encapsulation means wrapping data and methods together inside a class and protecting the data from unwanted access or modification.
+
+ Real-life example: ATM
+
+Imagine you have a bank account with ₹50,000.
+
+You can:
+
+- Check your balance.
+- Deposit money.
+- Withdraw money.
+
+But you cannot directly change your bank balance from the ATM.
+
+For example, you cannot simply type:
+
+
+balance = 100000
+
+
+The bank controls how your balance changes.
+
+You must use the proper methods, such as `deposit()` or `withdraw()`.
+
+This is an example of encapsulation.
+
+ 2. Why do we use Encapsulation?
+
+Encapsulation helps us to:
+
+1. Protect data from unwanted modification.
+2. Control how data is accessed.
+3. Validate data before changing it.
+4. Keep data and related methods together.
+5. Make code easier to maintain.
+6. Improve the reliability of our applications.
+
+For example, a bank account should not allow a negative deposit or a withdrawal greater than the available balance.
+
+Encapsulation allows us to control these operations.
+
+ 3. Encapsulation in Python
+
+Python does not have strict private access modifiers like Java or C++.
+
+Instead, Python uses naming conventions to indicate how attributes should be accessed.
+
+There are three common types of access conventions:
+
+| Type      | Syntax   | Meaning                                                       |
+| --------- | -------- | ------------------------------------------------------------- |
+| Public    | `name`   | Can be accessed directly                                      |
+| Protected | `_name`  | Intended for internal use and subclasses                      |
+| Private   | `__name` | Uses name mangling to make direct access less straightforward |
+
+Let's understand each one.
+
+ 4. Public Members
+
+A public variable or method can be accessed from outside the class.
+
+ Example
+
+
+class Student:    
+  def __init__(self, name, age):       
+    self.name = name     
+    self.age = age
+ s1 = Student("Rahul", 22)
+ print(s1.name)
+ print(s1.age)
+
+
+Output:
+
+
+Rahul
+22
+
+
+We can also modify the values directly:
+
+
+s1.age = 25
+print(s1.age)
+
+
+Output:
+
+
+25
+
+
+Here, `name` and `age` are public attributes.
+
+Anyone using the object can access or modify them directly.
+
+ 5. Protected Members
+
+A protected member is written using a single underscore `_`.
+
+It indicates that the attribute or method is intended for internal use within the class and its subclasses.
+
+ Example
+
+
+class Employee:   
+ def __init__(self, name, salary):     
+    self.name = name     
+       self._salary = salary
+       emp = Employee("Rahul", 50000)
+       print(emp.name)
+       print(emp._salary)
+
+
+Output:
+
+
+Rahul
+50000
+
+
+Notice that Python still allows us to access `_salary` directly.
+
+The single underscore is a convention, not a strict restriction.
+
+ Using a protected member in inheritance
+
+
+class Employee:
+
+    def __init__(self, salary):
+        self._salary = salary
+
+
+class Developer(Employee):
+
+    def show_salary(self):
+        print(self._salary)
+
+
+dev = Developer(50000)
+dev.show_salary()
+
+
+The child class can access the protected member inherited from the parent class.
+
+ 6. Private Members
+
+A private member is written using a double underscore `__`.
+
+Python uses a technique called name mangling to make direct access to these attributes more difficult.
+
+ Example
+class BankAccount:
+
+    def __init__(self, balance):
+        self.__balance = balance
+
+    def show_balance(self):
+        print(self.__balance)
+
+
+account = BankAccount(50000)
+
+account.show_balance()
+
+
+Here, `__balance` is a private attribute.
+
+If we try to access it directly:
+
+
+print(account.__balance)
+
+
+Python raises an error:
+
+
+AttributeError
+
+
+Why?
+
+Because Python internally changes the attribute name to:
+
+
+_BankAccount__balance
+
+
+This is called name mangling.
+
+Technically, the value can still be accessed using the mangled name:
+
+
+print(account._BankAccount__balance)
+
+
+Output:
+
+
+50000
+
+
+Important: Python's private attributes are not completely inaccessible. Name mangling helps prevent accidental access and name conflicts; it is not a security mechanism.
+
+ 7. Practical Example: Bank Account
+
+Let's create a bank account system using encapsulation.
+
+Requirements:
+
+- Store account holder name.
+- Store account balance privately.
+- Allow deposits.
+- Allow withdrawals.
+- Prevent negative deposits.
+- Prevent withdrawals greater than the balance.
+- Allow users to check their balance.
+
+ Complete code
+
+
+class BankAccount:
+
+    def __init__(self, name, balance):
+        self.name = name
+        self.__balance = balance
+
+    def deposit(self, amount):
+
+        if amount > 0:
+            self.__balance += amount
+            print("Amount deposited successfully")
+        else:
+            print("Invalid deposit amount")
+
+    def withdraw(self, amount):
+
+        if amount <= 0:
+            print("Invalid withdrawal amount")
+
+        elif amount <= self.__balance:
+            self.__balance -= amount
+            print("Withdrawal successful")
+
+        else:
+            print("Insufficient balance")
+
+    def show_balance(self):
+        print(f"Current balance: Rs. {self.__balance}")
+
+
+account = BankAccount("Rahul", 50000)
+
+account.show_balance()
+
+account.deposit(10000)
+
+account.withdraw(5000)
+
+account.show_balance()
+
+
+ How does encapsulation work here?
+
+BankAccount class
+
+Data + Methods
+
+Private data
+
+`__balance`
+
+The balance is controlled by the class.
+
+Controlled access through methods
+
+deposit()
+
+Add money
+
+withdraw()
+
+Remove money
+
+show_balance()
+
+Read balance
+
+The balance cannot be modified through the normal public interface without going through the class's methods.
+
+For example:
+
+
+account.deposit(-5000)
+
+
+Output:
+
+
+Invalid deposit amount
+
+
+The balance remains unchanged.
+
+This is the main benefit of encapsulation: we control how the data changes.
+
+ 8. Getters and Setters
+
+In encapsulation, getters and setters are commonly used to read and modify private attributes.
+
+ Getter
+
+A getter is a method used to access the value of an attribute.
+
+ Setter
+
+A setter is a method used to update the value of an attribute, usually after validation.
+
+Example:
+
+
+class Student:
+
+    def __init__(self, name, age):
+        self.name = name
+        self.__age = age
+
+    def get_age(self):
+        return self.__age
+
+    def set_age(self, age):
+
+        if age > 0:
+            self.__age = age
+        else:
+            print("Invalid age")
+
+
+s1 = Student("Rahul", 22)
+
+print(s1.get_age())
+
+s1.set_age(25)
+
+print(s1.get_age())
+
+
+If we try:
+
+
+s1.set_age(-10)
+
+
+Output:
+
+
+Invalid age
+
+
+The setter validates the new value before changing the private attribute.
+
+ 9. Using&x20;`@property`&x20;in Python
+
+Python provides the `@property` decorator to access methods like attributes.
+
+It is a cleaner way to implement getters and setters.
+
+
+class Student:    def __init__(self, age):        self.__age = age    @property    def age(self):        return self.__age    @age.setter    def age(self, value):        if value > 0:            self.__age = value        else:            print("Age must be positive")s1 = Student(22)print(s1.age)s1.age = 25print(s1.age)
+
+
+Output:
+
+
+22
+25
+
+
+Notice that we use:
+
+
+print(s1.age)
+
+
+Instead of:
+
+
+print(s1.get_age())
+
+
+And we use:
+
+
+s1.age = 25
+
+
+Instead of:
+
+
+s1.set_age(25)
+
+
+The property provides a simple attribute-like interface while allowing validation internally.
+
+ 10. Real-life Project Example: Student Management System
+
+Imagine you are creating a student management system.
+
+You want to store student marks, but marks should always be between 0 and 100.
+
+
+class Student:    def __init__(self, name, marks):        self.name = name        self.__marks = marks    def get_marks(self):        return self.__marks    def set_marks(self, marks):        if 0 <= marks <= 100:            self.__marks = marks            print("Marks updated successfully")        else:            print("Marks must be between 0 and 100")student = Student("Rahul", 85)print(student.get_marks())student.set_marks(95)print(student.get_marks())student.set_marks(150)
+
+
+Output:
+
+
+85
+Marks updated successfully
+95
+Marks must be between 0 and 100
+
+
+Here, encapsulation protects the marks from invalid updates through the setter method.
+
+ 11. Encapsulation vs Abstraction
+
+You have just studied abstraction, so this difference is important.
+
+| Encapsulation                            | Abstraction                                        |
+| ---------------------------------------- | -------------------------------------------------- |
+| Combines data and methods inside a class | Hides unnecessary implementation details           |
+| Controls access to data                  | Shows essential features                           |
+| Focuses on protecting and managing data  | Focuses on simplifying usage                       |
+| Example: Private bank balance            | Example: ATM hides internal transaction processing |
+
+ Easy way to remember
+
+- Encapsulation: How can we control access to data?
+- Abstraction: What should the user see, and what should remain hidden?
+
+Both concepts can be used together.
+
+ 12. Interview Questions and Answers
+
+Q1. What is encapsulation in Python?
+
+Encapsulation is an OOP concept that combines data and methods into a single class and controls how the data is accessed or modified.
+
+Q2. What are the types of access modifiers in Python?
+
+Python commonly uses public, protected and private naming conventions.
+
+Q3. What is a private variable?
+
+A private variable is written using a double underscore prefix, such as `__balance`. Python uses name mangling to make direct access more difficult.
+
+Q4. Can we access private variables in Python?
+
+Yes. Python uses name mangling, not strict private access restrictions. A private attribute can technically be accessed using its mangled name.
+
+Q5. What is the purpose of getters and setters?
+
+Getters provide controlled access to values, while setters allow controlled modification and validation.
+
+Q6. What is the difference between&x20;`_name`&x20;and&x20;`__name`?
+
+`_name` is a protected-style naming convention. `__name` triggers name mangling.
+
+Q7. What is the advantage of encapsulation?
+
+It helps protect data from accidental modification and allows validation before changing values.
+
+ 13. Practice Questions
+
+Try these programs yourself:
+
+1. Create a `BankAccount` class with a private balance. Implement deposit, withdrawal and balance-checking methods.
+2. Create a `Student` class with private marks. Allow marks between 0 and 100 only.
+3. Create an `Employee` class with private salary. Allow salary updates only if the new salary is positive.
+4. Create a `Product` class with private price. Use a setter to prevent negative prices.
+5. Create a `User` class with a private password. Provide a method to verify whether a given password matches the stored password. Do not expose the password through a getter.
+
+ Final summary
+
+Remember these four points:
+
+- Encapsulation combines data and methods inside a class.
+- It controls how data is accessed or modified.
+- Python uses `_` and `__` naming conventions for protected-style and private-style attributes.
+- Getters, setters and properties help validate and control data.
+
+One-line interview answer:
+
+"Encapsulation is an OOP concept that combines data and methods into a single class and controls access to the data to prevent unwanted modification."

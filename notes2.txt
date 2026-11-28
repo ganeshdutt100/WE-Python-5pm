@@ -346,3 +346,7 @@ Shape.area()
 5.  Write a class Complex that supports addition using __add__.
 6.  What is the difference between __str__ and __repr__?
 7.  Create an abstract class Employee with a method salary() and two child classes that implement it.
+
+
+
+
