@@ -33,7 +33,7 @@ class Student:
 
     def get_age(self):
         return self.__age
-
+# 
     def set_age(self, age):
 
         if age > 0:
@@ -45,7 +45,9 @@ class Student:
 s1 = Student("Rahul", 22)
 
 print(s1.get_age())
+# print(s1.__age)
+
 
 s1.set_age(25)
-
+# 
 print(s1.get_age())

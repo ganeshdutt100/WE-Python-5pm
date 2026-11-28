@@ -6,7 +6,7 @@ Abstraction is an important concept of Object-Oriented Programming (OOP).
 
 Abstraction means hiding unnecessary implementation details and showing only the essential features of an object to the user.
 
-In simple English:
+In simple words:
 
 > Abstraction means showing what an object does, but hiding how it does it.
 
@@ -79,7 +79,11 @@ Let's understand this step by step.
 Suppose we are creating a payment system.
 
 
-class Payment:    def pay(self, amount):        print(f"Payment of {amount} completed")p = Payment()p.pay(500)
+class Payment:    
+ def pay(self, amount):      
+   print(f"Payment of {amount} completed")
+p =  Payment()
+ p.pay(500)
 
 
 Output:
@@ -105,7 +109,11 @@ This is where abstraction becomes useful.
 To create an abstract class in Python, we use the `ABC` class and the `@abstractmethod` decorator.
 
 
-from abc import ABC, abstractmethodclass Payment(ABC):    @abstractmethod    def pay(self, amount):        pass
+from abc import ABC, abstractmethod
+class Payment(ABC): 
+   @abstractmethod   
+    def pay(self, amount):     
+       pass
 
 
 Let's understand each part.
@@ -143,7 +151,37 @@ The class is only a blueprint for its child classes.
 Now let's create different payment classes.
 
 
-from abc import ABC, abstractmethodclass Payment(ABC):    @abstractmethod    def pay(self, amount):        passclass UPI(Payment):    def pay(self, amount):        print(f"Paid Rs. {amount} using UPI")class CreditCard(Payment):    def pay(self, amount):        print(f"Paid Rs. {amount} using Credit Card")class PayPal(Payment):    def pay(self, amount):        print(f"Paid Rs. {amount} using PayPal")upi = UPI()upi.pay(500)card = CreditCard()card.pay(1000)paypal = PayPal()paypal.pay(2000)
+from abc import ABC, abstractmethod
+class Payment(ABC):   
+   @abstractmethod   
+     def pay(self, amount):   
+         pass
+         
+         
+ class UPI(Payment):   
+  def pay(self, amount):   
+       print(f"Paid Rs. {amount} using UPI")
+       
+       
+ class CreditCard(Payment):  
+   def pay(self, amount):  
+         print(f"Paid Rs. {amount} using Credit Card")
+         
+         
+class PayPal(Payment):    
+  def pay(self, amount):  
+        print(f"Paid Rs. {amount} using PayPal")
+        
+        
+upi = UPI()
+
+upi.pay(500)
+
+card = CreditCard()
+card.pay(1000)
+
+paypal = PayPal()
+paypal.pay(2000)
 
 
 Output:
