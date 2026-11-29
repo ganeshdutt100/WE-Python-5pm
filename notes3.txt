@@ -216,6 +216,8 @@ The child classes decide how to perform the payment.
 
 This is abstraction.
 
+
+
  6. Real-Life Example: Vehicle
 
 Suppose you are creating a vehicle system.
