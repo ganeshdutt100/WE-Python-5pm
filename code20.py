@@ -34,14 +34,25 @@ from functools import reduce
 # print(sum)    
 
 
-try:
-    num  =  5
-    result  =  num/4
-except:
-    print("error")
+# try:
+#     num  =  5
+#     result  =  num/4
+# except:
+#     print("error")
+# 
+# else:
+#     print("result :" , result )
+# 
+# finally:
+#     print('fin')    
 
-else:
-    print("result :" , result )
+# t  = (1,2,3,45,6)
+# t[0] = 20  
+# 
+# print(t[0])
 
-finally:
-    print('fin')    
+# s = {1,2,3,43,5,2,1,5}
+# # s.add(4)
+# s.remove(1)
+# 
+# print(s)
